@@ -1,4 +1,10 @@
-"""Check that {{placeholder}} names survive prompt optimization unchanged."""
+"""Check that {{placeholder}} names survive prompt optimization unchanged.
+
+Names are compared after stripping inner whitespace, `{{{a}}}` counts as `a`,
+and `{{ }}` counts as an empty name.
+"""
+
+from __future__ import annotations
 
 import re
 import sys

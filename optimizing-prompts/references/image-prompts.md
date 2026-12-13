@@ -30,27 +30,27 @@ Find every one in the input before writing, and keep each in the output:
 - literal text to render, quoted exactly
 - named colors or color schemes
 - medium, lens, camera or style (watercolor, 35mm, isometric)
-- every "no", "without", "avoid", "must" phrase ("no text", "no people")
+- every "no", "without", "avoid", "must" phrase ("no watermark", "no logos")
 
-If a constraint does not fit the prose, keep it as a separate constraint sentence in the same prompt, for example "No text. No people. Aspect ratio 16:9." Never move a constraint to a note or a "set this in your tool" tip. A negative may sit beside a positive description ("an empty street, no people") but is never replaced by it.
+If a constraint does not fit the prose, keep it as a separate constraint sentence in the same prompt, for example "No watermark. No logos. Aspect ratio 1:1." Never move a constraint to a note or a "set this in your tool" tip. A negative may sit beside a positive description ("an empty street, no people") but is never replaced by it.
 
 ## Example
 
 Before:
 
 ```
-cat on a windowsill, cozy, warm light, 16:9, no text, no people
+cat on a windowsill, cozy, warm light, 1:1, no watermark, no logos
 ```
 
 After:
 
 ````
 ```
-A ginger cat curled on a sunlit wooden windowsill, watching rain streak the glass. The camera sits at cat height, slightly off to one side, with the window frame leading the eye. Soft golden afternoon light falls across the cat's fur and a worn wool blanket in warm amber and cream tones, giving a quiet, cozy mood. Aspect ratio 16:9. No text. No people.
+A ginger cat curled on a sunlit wooden windowsill, watching rain streak the glass. The camera sits at cat height, slightly off to one side, with the window frame leading the eye. Soft golden afternoon light falls across the cat's fur and a worn wool blanket in warm amber and cream tones, giving a quiet, cozy mood. Aspect ratio 1:1. No watermark. No logos.
 ```
 
 **Changes**
-- Expanded the tags into prose covering the seven anchors, keeping 16:9, "no text" and "no people" in the prompt.
+- Expanded the tags into prose covering the seven anchors, keeping 1:1, "no watermark" and "no logos" in the prompt.
 - Assumed: ginger cat, rainy afternoon, low side-on camera angle.
 ````
 

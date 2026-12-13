@@ -48,6 +48,7 @@ When the user supplies the prompt and an output it produced, score the output wi
 
 - `target` names the prompt the patch edits: A or B.
 - Copy `oldText` character for character from that prompt, including punctuation and spacing. Check that it occurs there exactly once.
+- Fence the patch block by the SKILL.md rule: one backtick longer than the longest run inside it.
 - If no exact anchor exists, give no patches. Never paraphrase an anchor.
 - `newText` is the replacement. Keep any placeholder the anchor contained.
 

@@ -1,3 +1,4 @@
+$ErrorActionPreference = 'Stop'
 $target = Join-Path $HOME ".claude\skills\optimizing-prompts"
 if (Test-Path $target) {
     Remove-Item -Recurse -Force $target

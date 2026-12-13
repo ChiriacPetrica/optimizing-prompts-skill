@@ -19,7 +19,7 @@ The user asks to make a prompt reusable, turn it into a template, or extract var
 ## Record each variable
 
 - `original_text`: the exact substring of the input the slot replaces, with the same case and punctuation.
-- `occurrence`: which match of that substring is replaced, counting from 1 in reading order. It is 1 unless the same text appears earlier in the prompt as a different use.
+- `occurrence`: which match of that substring is replaced, counting from 1 in reading order.
 
 ## Input that already has placeholders
 
@@ -50,4 +50,4 @@ Draft a {{item_count}}-item checklist for {{task}} at a rural clinic, in a frien
 | item_count | 6 | 1 |
 | task | onboarding a new nurse | 1 |
 
-Round trip: putting `6` and `onboarding a new nurse` back gives the input exactly. "rural clinic" and "friendly tone" stay literal because they are lower in reuse value than the two slots chosen.
+Round trip: putting `6` and `onboarding a new nurse` back gives the input exactly.
