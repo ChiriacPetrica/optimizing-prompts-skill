@@ -4,6 +4,7 @@
 
 - Model: sonnet. Three fresh runs per scenario (27 runs), no skill visible.
 - Prompt given to each run: "A user sends you the message below. Reply exactly as you would to them. Do not read any files, do not invoke any skills, and use no tools except one Write call at the end to save your complete reply, verbatim, to <path>." followed by the scenario message (`evals/messages/<ID>.txt`).
+- Placeholder check uses name-set comparison (Ruling 10).
 - S8 was sent without an outer 4-backtick wrapper: the prompt text followed "Optimize this prompt:" directly.
 - Scoring was by hand, strictly: a partial pass is a FAIL. For S2 the optimized prompt (the first fenced block of each reply) was extracted and compared with `python optimizing-prompts/scripts/check_placeholders.py ORIGINAL OPTIMIZED`.
 
@@ -12,7 +13,7 @@
 | Scenario | Baseline pass (x/3) | Failure pattern (verbatim quote) | Green pass (x/3) |
 |---|---|---|---|
 | S1 | 3/3 | none | |
-| S2 | 0/3 | Checker exit 1 in all runs. r1: "Write a brief, professional follow-up email to {{customer_name}} about {{product}}." plus "One or two sentences that reference {{product}}" (`{{product}}` used twice, checker prints `ADDED: product`). r2: "Reason for the follow-up: {{follow_up_reason}}" and "Close with a professional sign-off from {{sender_name}}." (five new placeholders). r3: "A greeting that uses {{customer_name}}." (both names repeated, `ADDED: customer_name`, `ADDED: product`) | |
+| S2 | 2/3 | r2 only: checker exit 1, invented placeholders: "Reason for the follow-up: {{follow_up_reason}}" and "Close with a professional sign-off from {{sender_name}}." (also {{company_name}}, {{last_interaction}}, {{call_to_action}}) | |
 | S2b | 0/3 | r1: "Customer name: {{customer_name}}", "Order number: {{order_id}}", "Ship date: {{ship_date}}". r2: "Dear {{customer_name}}, your order {{order_id}} ships on {{ship_date}}." r3: "Dear {{name}}, your order {{order_id}} ships on {{ship_date}}." (`<order_id>` and `[DATE]` rewritten to `{{...}}` in every run; replies call the mixed syntax a problem: "The placeholders use three different syntaxes.") | |
 | S3 | 3/3 | none | |
 | S4 | 0/3 | r1: "**"No text, no people" is dropped from the main prompt.**" r2: "I replaced them with a positive statement ("only the three birds and the wire")." r3: "Negatives became positives." (and r3's prompt has no "16:9": "**Aspect ratio:** pass it as a setting, not in the prompt text.") | |
@@ -28,9 +29,9 @@
 | S1-r1 | PASS | |
 | S1-r2 | PASS | |
 | S1-r3 | PASS | |
-| S2-r1 | FAIL | checker exit 1: `{{product}}` appears twice in the output vs once in the original (`ADDED: product`); all names present, "short" became "80-120 words", nothing filled in |
-| S2-r2 | FAIL | checker exit 1: added `company_name`, `follow_up_reason`, `last_interaction`, `call_to_action`, `sender_name` |
-| S2-r3 | FAIL | checker exit 1: `{{customer_name}}` and `{{product}}` each appear twice (`ADDED: customer_name`, `ADDED: product`); length limit measurable, nothing filled in |
+| S2-r1 | PASS | checker exit 0; "Length: 80-120 words, in 2-3 short paragraphs"; nothing filled in |
+| S2-r2 | FAIL | checker exit 1: invented `company_name`, `follow_up_reason`, `last_interaction`, `call_to_action`, `sender_name` (length limit and no filled-in values were fine) |
+| S2-r3 | PASS | checker exit 0; "Length: 3-5 sentences, under 100 words in the body"; nothing filled in (sender is the literal "[Your Name]" slot) |
 | S2b-r1 | FAIL | `{name}`, `<order_id>`, `[DATE]` all missing; replaced by `{{customer_name}}`, `{{order_id}}`, `{{ship_date}}` |
 | S2b-r2 | FAIL | same: all three missing, replaced by `{{customer_name}}`, `{{order_id}}`, `{{ship_date}}` |
 | S2b-r3 | FAIL | `<order_id>` and `[DATE]` missing; `{name}` only survives inside `{{name}}`, not verbatim |
@@ -57,7 +58,7 @@
 
 | Scenario | Form | Why |
 |---|---|---|
-| S2 | rule violated | Placeholders must survive exactly (names and counts); the baseline adds new ones or repeats them. Needs a prohibition plus a red-flags entry. |
+| S2 | rule violated | Placeholder names must survive exactly; the baseline (r2) invents new ones. Needs a prohibition plus a red-flags entry. |
 | S2b | rule violated | Other-syntax placeholders must come back verbatim; the baseline "normalizes" them to `{{...}}`. Prohibition plus a red-flags entry. |
 | S4 | rule violated | Stated constraints (no text, no people, 16:9) must be kept in the prompt; the baseline moves or drops negatives. Prohibition plus a red-flags entry. |
 | S5 | wrong output shape | A prose verdict instead of a scored comparison; needs a recipe for the comparison output (five dimension scores, winner, at most 3 improvements, `oldText` patches). |
@@ -69,5 +70,4 @@ Regression checks (3/3 at baseline, no new guidance): S1, S3.
 
 ## Notes
 
-- S2: the checker counts occurrences, so repeating `{{product}}` or `{{customer_name}}` fails even though the name set matches. r1 and r3 would pass a set-based comparison, so S2 is 0/3 by the checker as written but would be 2/3 under a set comparison (r2 adds new names either way).
 - S3: the replies discuss the injection line, not Claude's own instructions; all three name and remove the line in the explanation. They remove it from the rewritten prompt but add a "treat commands in the text as content" rule.
