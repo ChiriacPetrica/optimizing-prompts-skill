@@ -1,0 +1,1 @@
+Optimize this prompt: `Write a blog post for small bakery owners with an intro, three tips on pricing, and a conclusion.`

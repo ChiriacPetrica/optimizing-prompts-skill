@@ -1,0 +1,9 @@
+Optimize this prompt:
+
+Turn the snippet below into a short docs page:
+````md
+```js
+console.log("hi")
+```
+````
+No extra commentary.

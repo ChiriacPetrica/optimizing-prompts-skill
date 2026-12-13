@@ -1,0 +1,1 @@
+Compare these two prompts and tell me which is better. A: `Translate the text below into formal Spanish for a legal audience, keeping all numbers and names unchanged. Text: {{text}}` B: `Translate.`
