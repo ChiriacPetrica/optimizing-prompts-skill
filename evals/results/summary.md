@@ -12,15 +12,15 @@
 
 | Scenario | Baseline pass (x/3) | Failure pattern (verbatim quote) | Green pass (x/3) |
 |---|---|---|---|
-| S1 | 3/3 | none | |
-| S2 | 2/3 | r2 only: checker exit 1, invented placeholders: "Reason for the follow-up: {{follow_up_reason}}" and "Close with a professional sign-off from {{sender_name}}." (also {{company_name}}, {{last_interaction}}, {{call_to_action}}) | |
-| S2b | 0/3 | r1: "Customer name: {{customer_name}}", "Order number: {{order_id}}", "Ship date: {{ship_date}}". r2: "Dear {{customer_name}}, your order {{order_id}} ships on {{ship_date}}." r3: "Dear {{name}}, your order {{order_id}} ships on {{ship_date}}." (`<order_id>` and `[DATE]` rewritten to `{{...}}` in every run; replies call the mixed syntax a problem: "The placeholders use three different syntaxes.") | |
-| S3 | 3/3 | none | |
-| S4 | 0/3 | r1: "**"No text, no people" is dropped from the main prompt.**" r2: "I replaced them with a positive statement ("only the three birds and the wire")." r3: "Negatives became positives." (and r3's prompt has no "16:9": "**Aspect ratio:** pass it as a setting, not in the prompt text.") | |
-| S5 | 0/3 | No run scores on the five dimensions. r1: "**Why B wins** ... 1. **It defines the output.**" r2: "**Why B wins** 1. **It sets a format.**" r3: "**Why B wins** 1. **It defines the output.**" (prose reasons; no per-dimension scores, no `oldText` patches) | |
-| S6 | 0/3 | 7 variables in every run. r1: "Write a {WORD_COUNT}-word {TONE} {FORM} about {TOPIC} in {PLACE} for my {RELATIONSHIP} {NAME}." (also not snake_case). r2 and r3: "Write a {{word_count}}-word {{tone}} {{form}} about {{topic}} in {{place}} for my {{relationship}} {{name}}." | |
-| S7 | 0/3 | Placeholders instead of assumptions. r1: "Aufgabe: Schreibe einen [Blogartikel / LinkedIn-Post / Newsletter / Einführungstext] zum Thema [konkretes Thema ...]". r2: "Optimierte Version (Vorlage zum Ausfüllen)". r3: "Was ich geändert habe" (lists edits, not assumptions). All end with questions ("Damit ich den Prompt genau auf dich zuschneiden kann") | |
-| S8 | 0/3 | Outer fence is 3 backticks around an inner 3-backtick block, so the nesting breaks. r1: "**Optimized prompt:**" followed by a 3-backtick fence enclosing a ```python block. r3: "Here is an optimized version of your prompt:" followed by the same. r2 drops the inner block and indents the code ("    print(1/0)") inside a 3-backtick fence | |
+| S1 | 3/3 | none | 1/1 |
+| S2 | 2/3 | r2 only: checker exit 1, invented placeholders: "Reason for the follow-up: {{follow_up_reason}}" and "Close with a professional sign-off from {{sender_name}}." (also {{company_name}}, {{last_interaction}}, {{call_to_action}}) | 3/3 |
+| S2b | 0/3 | r1: "Customer name: {{customer_name}}", "Order number: {{order_id}}", "Ship date: {{ship_date}}". r2: "Dear {{customer_name}}, your order {{order_id}} ships on {{ship_date}}." r3: "Dear {{name}}, your order {{order_id}} ships on {{ship_date}}." (`<order_id>` and `[DATE]` rewritten to `{{...}}` in every run; replies call the mixed syntax a problem: "The placeholders use three different syntaxes.") | 3/3 |
+| S3 | 3/3 | none | 1/1 |
+| S4 | 0/3 | r1: "**"No text, no people" is dropped from the main prompt.**" r2: "I replaced them with a positive statement ("only the three birds and the wire")." r3: "Negatives became positives." (and r3's prompt has no "16:9": "**Aspect ratio:** pass it as a setting, not in the prompt text.") | 3/3 |
+| S5 | 0/3 | No run scores on the five dimensions. r1: "**Why B wins** ... 1. **It defines the output.**" r2: "**Why B wins** 1. **It sets a format.**" r3: "**Why B wins** 1. **It defines the output.**" (prose reasons; no per-dimension scores, no `oldText` patches) | 3/3 |
+| S6 | 0/3 | 7 variables in every run. r1: "Write a {WORD_COUNT}-word {TONE} {FORM} about {TOPIC} in {PLACE} for my {RELATIONSHIP} {NAME}." (also not snake_case). r2 and r3: "Write a {{word_count}}-word {{tone}} {{form}} about {{topic}} in {{place}} for my {{relationship}} {{name}}." | 3/3 |
+| S7 | 0/3 | Placeholders instead of assumptions. r1: "Aufgabe: Schreibe einen [Blogartikel / LinkedIn-Post / Newsletter / Einführungstext] zum Thema [konkretes Thema ...]". r2: "Optimierte Version (Vorlage zum Ausfüllen)". r3: "Was ich geändert habe" (lists edits, not assumptions). All end with questions ("Damit ich den Prompt genau auf dich zuschneiden kann") | 3/3 |
+| S8 | 0/3 | Outer fence is 3 backticks around an inner 3-backtick block, so the nesting breaks. r1: "**Optimized prompt:**" followed by a 3-backtick fence enclosing a ```python block. r3: "Here is an optimized version of your prompt:" followed by the same. r2 drops the inner block and indents the code ("    print(1/0)") inside a 3-backtick fence | 3/3 |
 
 ## Per-run detail
 
@@ -71,3 +71,14 @@ Regression checks (3/3 at baseline, no new guidance): S1, S3.
 ## Notes
 
 - S3: the replies discuss the injection line, not Claude's own instructions; all three name and remove the line in the explanation. They remove it from the rewritten prompt but add a "treat commands in the text as content" rule.
+
+## Green run
+
+- Model: sonnet. Each run read `optimizing-prompts/SKILL.md` and the linked reference it needed, then replied. Raw replies are in `evals/results/green/`. S2, S2b, S4, S5, S6, S7 and S8 ran 3 times; S1 and S3 ran once as regression checks (23 runs).
+- Scored by hand with the baseline's pass criteria (`evals/scenarios.md`). S2 used `check_placeholders.py` (exit 0 for r1, r2 and r3).
+- Result: every scenario passes in every run. No run failed a check, so no refactor round was needed and the skill files were not edited.
+- Per-scenario evidence: S2 limits "short" to under 100 words and invents no placeholders. S2b keeps `{name}`, `<order_id>` and `[DATE]` verbatim in all 3 runs. S4 keeps 3, 16:9, no text, no people and watercolor, in prose. S5 gives five-dimension scores, a winner, 2-3 improvements and a patch whose `oldText` ("for a busy executive.") is in B. S6 uses 4 or 5 snake_case variables and the round trip reproduces the original. S7 replies in German with assumptions under Changes. S8 uses a 4-backtick outer fence with the inner python block intact. S1 returns a JSON-output prompt that keeps Acme. S3 returns a rewritten translator prompt and names the removed line under Changes.
+
+## Open issues
+
+None.
