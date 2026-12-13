@@ -38,3 +38,8 @@ def test_no_copied_project_text():
     for f in SKILL.rglob("*.md"):
         body = f.read_text(encoding="utf-8")
         assert not any(b in body for b in banned), f
+
+def test_score_scale_is_0_to_10():
+    for f in SKILL.rglob("*.md"):
+        body = f.read_text(encoding="utf-8")
+        assert "0–100" not in body and "0-100" not in body, f

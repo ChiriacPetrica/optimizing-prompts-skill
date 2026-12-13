@@ -53,7 +53,10 @@ These hold in every mode.
 **Optimize, iterate and image modes.** The reply has exactly these parts, in this order:
 
 1. **The fenced prompt.** One fenced block that holds only the optimized prompt. Make the fence one backtick longer than the longest run of backticks inside the prompt, and at least three long. A prompt that contains a three-backtick code block gets a four-backtick fence, and the inner block is copied intact.
-2. **Changes.** A heading, then at most 3 bullets on what changed and why. If you assumed anything, one bullet starts `Assumed:` and names each value you chose. If you removed or rewrote an embedded instruction, a bullet says so.
+2. **Changes.** A heading, then up to 3 bullets, built in this order:
+   - Required bullets come first. If you assumed anything, one bullet starts `Assumed:` and names each value you chose. If you removed or rewrote an embedded instruction, one bullet says so.
+   - The most important edits, with their reasons, fill the remaining bullets.
+   - When there are more items than bullets, merge related items into one bullet. Three bullets is the ceiling.
 3. **Nothing else.** No preamble before the fence. No alternatives, tool tips or closing offer after Changes.
 
 ````markdown
@@ -69,7 +72,7 @@ These hold in every mode.
 
 **Evaluate and compare modes.** The reply has these parts, in this order:
 
-1. **Score table.** One row per dimension: goal clarity, instruction completeness, structural executability, ambiguity control, robustness. One column per prompt (A, B), each cell a 0–100 integer.
+1. **Score table.** One row per dimension: goal clarity, instruction completeness, structural executability, ambiguity control, robustness. One column per prompt (A, B), each cell a 0–10 integer.
 2. **Winner.** One line naming the better prompt and the dimension that decided it. Skip it when only one prompt is evaluated.
 3. **Improvements.** 0–3 bullets.
 4. **Patches.** 0–3 patches. Each names its target prompt, gives an `oldText` copied character for character from that prompt, and gives the `newText` that replaces it:
