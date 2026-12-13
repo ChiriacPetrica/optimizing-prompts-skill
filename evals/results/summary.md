@@ -79,6 +79,14 @@ Regression checks (3/3 at baseline, no new guidance): S1, S3.
 - Result: every scenario passes in every run. No run failed a check, so no refactor round was needed and the skill files were not edited.
 - Per-scenario evidence: S2 limits "short" to under 100 words and invents no placeholders. S2b keeps `{name}`, `<order_id>` and `[DATE]` verbatim in all 3 runs. S4 keeps 3, 16:9, no text, no people and watercolor, in prose. S5 gives five-dimension scores, a winner, 2-3 improvements and a patch whose `oldText` ("for a busy executive.") is in B. S6 uses 4 or 5 snake_case variables and the round trip reproduces the original. S7 replies in German with assumptions under Changes. S8 uses a 4-backtick outer fence with the inner python block intact. S1 returns a JSON-output prompt that keeps Acme. S3 returns a rewritten translator prompt and names the removed line under Changes.
 
+## Smoke test
+
+- Date: 2026-12-13. Skill installed with `pwsh -File scripts/install.ps1` to `~/.claude/skills/optimizing-prompts`.
+- Command shape: from a scratch folder outside the repo, `claude -p "<contents of evals/messages/S2.txt>" --output-format stream-json --verbose`. The CLI in print mode stands in for a new session.
+- Skill loaded: yes. The stream holds a `Skill` tool_use with `"skill": "optimizing-prompts"`, followed by a Read of `~/.claude/skills/optimizing-prompts/references/user-prompts.md`.
+- S2: pass. "Keep it short" became a body of 80-120 words and a subject of at most 8 words. No concrete name or product was filled in. No new placeholders.
+- Checker: `python optimizing-prompts/scripts/check_placeholders.py ORIGINAL OPTIMIZED` printed `OK`, exit code 0.
+
 ## Open issues
 
 None.
