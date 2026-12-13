@@ -90,6 +90,23 @@ Regression checks (3/3 at baseline, no new guidance): S1, S3.
 - S2: pass. The reply is a prompt, not an email, so there is no email body to count. It turned "Keep it short" into a measurable limit: a subject of at most 8 words and a body of 80-120 words (upper bound 120). The optimized prompt itself is 129 words (`wc -w`). The green runs each chose their own measurable limit (under 100 words, line above); both are measurable, the number differs per run. No concrete name or product was filled in. No new placeholders.
 - Checker: `python optimizing-prompts/scripts/check_placeholders.py ORIGINAL OPTIMIZED` printed `OK`, exit code 0.
 
+## Held-out run
+
+- Purpose: check that the skill generalizes beyond the eval scenarios, and test the fix-wave edits (planning style, explicit-request exception).
+- Method: the 7 scenarios were pre-registered in the ledger before any run. H2 was swapped before running because the new image example collided with it. Each ran once on sonnet with the same green dispatch prompt (see Green run), saved to `evals/results/heldout/H1.md` to `H7.md`, and was scored by the controller.
+
+| ID | tests | input (short) | result |
+|---|---|---|---|
+| H1 | non-mustache placeholders | `%FIRST_NAME%` / `$TICKET_ID` | Pass: both kept verbatim, no `{{}}` |
+| H2 | image constraints | lighthouse at dusk, exactly one boat, 3:2, no birds, no visible sun, pencil sketch | Pass: "exactly one boat", 3:2, "no birds", "no visible sun", pencil sketch all kept |
+| H3 | French vague prompt | vague French request for a text | Pass: French rewrite, `Assumed:` bullet |
+| H4 | prompt containing a 4-backtick block | docs-page prompt with a nested code block | Pass: 5-backtick outer fence, inner block intact |
+| H5 | multi-step blog task | blog post in several steps | Pass: still asks for the finished post, not a plan |
+| H6 | iterate, explicit rename and constraint drop | rename `{{doc}}` to `{{document_text}}`, drop the word limit | Pass: both applied and named under Changes |
+| H7 | compare, detailed A against terse B | translation prompt A against a bare verb prompt B | Pass: 5-row 0-10 table, winner A, patch `oldText` verbatim in A |
+
+Total: 7/7.
+
 ## Open issues
 
 None.
