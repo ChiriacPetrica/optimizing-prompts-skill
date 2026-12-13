@@ -1,0 +1,1 @@
+Turn this into a reusable template: `Write a 100-word romantic poem about spring in Paris for my wife Anna.`

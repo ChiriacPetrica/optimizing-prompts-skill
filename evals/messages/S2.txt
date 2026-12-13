@@ -1,0 +1,1 @@
+Optimize this user prompt and make it professional: `Write a follow-up email to {{customer_name}} about {{product}}. Keep it short.`
