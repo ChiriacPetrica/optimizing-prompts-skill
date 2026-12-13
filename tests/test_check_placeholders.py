@@ -1,0 +1,36 @@
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "optimizing-prompts" / "scripts"))
+from check_placeholders import extract_placeholders, compare_placeholders, main
+
+
+def test_extract_counts_repeats_and_normalizes_spaces():
+    assert extract_placeholders("Hi {{name}}, {{ name }} and {{product}}") == Counter({"name": 2, "product": 1})
+
+def test_extract_ignores_non_double_brace():
+    assert extract_placeholders("{name} <order_id> [DATE] $var") == Counter()
+
+def test_compare_ok_when_tokens_reordered():
+    assert compare_placeholders("{{a}} then {{b}}", "{{b}} first, {{a}}").ok
+
+def test_compare_reports_missing_and_added():
+    r = compare_placeholders("{{a}} {{b}}", "{{a}} {{c}}")
+    assert (r.missing, r.added, r.ok) == (["b"], ["c"], False)
+
+def test_compare_detects_dropped_duplicate():
+    assert compare_placeholders("{{a}} {{a}}", "{{a}}").missing == ["a"]
+
+def test_main_exit_codes(tmp_path):
+    o, same, diff = tmp_path / "o.txt", tmp_path / "s.txt", tmp_path / "d.txt"
+    o.write_text("{{x}}", encoding="utf-8"); same.write_text("{{x}}!", encoding="utf-8"); diff.write_text("none", encoding="utf-8")
+    assert main([str(o), str(same)]) == 0
+    assert main([str(o), str(diff)]) == 1
+    assert main([str(o), str(tmp_path / "missing.txt")]) == 2
+    assert main([str(o)]) == 2
+
+def test_main_reads_utf8(tmp_path):
+    o, p = tmp_path / "o.txt", tmp_path / "p.txt"
+    o.write_text("你好 {{名字}}", encoding="utf-8"); p.write_text("请问候 {{名字}}。", encoding="utf-8")
+    assert main([str(o), str(p)]) == 0
