@@ -35,7 +35,7 @@ A Claude skill that turns Claude into the prompt optimizer itself: no app and no
 
 ## Deterministic helper
 
-`scripts/check_placeholders.py ORIGINAL OPTIMIZED` checks that `{{...}}` placeholders match between two files (same names, same counts). Exit codes: 0 = match, 1 = mismatch (missing and added tokens are printed), 2 = usage or read error. Files are read as UTF-8.
+`scripts/check_placeholders.py ORIGINAL OPTIMIZED` checks that `{{...}}` placeholders match between two files (same set of names; repeats are allowed). Exit codes: 0 = match, 1 = mismatch (missing and added tokens are printed), 2 = usage or read error. Files are read as UTF-8.
 
 ## Out of scope
 

@@ -19,8 +19,13 @@ def test_compare_reports_missing_and_added():
     r = compare_placeholders("{{a}} {{b}}", "{{a}} {{c}}")
     assert (r.missing, r.added, r.ok) == (["b"], ["c"], False)
 
-def test_compare_detects_dropped_duplicate():
-    assert compare_placeholders("{{a}} {{a}}", "{{a}}").missing == ["a"]
+def test_compare_ignores_repeat_count():
+    assert compare_placeholders("{{a}} {{a}}", "{{a}}").ok is True
+    assert compare_placeholders("{{a}}", "{{a}} and again {{a}}").ok is True
+
+def test_compare_lists_each_name_once():
+    r = compare_placeholders("{{a}} {{a}} {{b}}", "{{c}} {{c}}")
+    assert (r.missing, r.added) == (["a", "b"], ["c"])
 
 def test_main_exit_codes(tmp_path):
     o, same, diff = tmp_path / "o.txt", tmp_path / "s.txt", tmp_path / "d.txt"

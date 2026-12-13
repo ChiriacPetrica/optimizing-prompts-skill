@@ -23,11 +23,11 @@ class PlaceholderReport:
 
 
 def compare_placeholders(original: str, optimized: str) -> PlaceholderReport:
-    before = extract_placeholders(original)
-    after = extract_placeholders(optimized)
+    before = set(extract_placeholders(original))
+    after = set(extract_placeholders(optimized))
     return PlaceholderReport(
-        missing=sorted((before - after).elements()),
-        added=sorted((after - before).elements()),
+        missing=sorted(before - after),
+        added=sorted(after - before),
     )
 
 
