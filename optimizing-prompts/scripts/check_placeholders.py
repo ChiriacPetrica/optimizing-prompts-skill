@@ -44,7 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         original = _read(args[0])
         optimized = _read(args[1])
-    except OSError as error:
+    except (OSError, UnicodeDecodeError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
 

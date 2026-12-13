@@ -34,3 +34,9 @@ def test_main_reads_utf8(tmp_path):
     o, p = tmp_path / "o.txt", tmp_path / "p.txt"
     o.write_text("你好 {{名字}}", encoding="utf-8"); p.write_text("请问候 {{名字}}。", encoding="utf-8")
     assert main([str(o), str(p)]) == 0
+
+def test_main_non_utf8_file_exits_2(tmp_path):
+    bad, good = tmp_path / "bad.txt", tmp_path / "good.txt"
+    bad.write_bytes("{{x}}".encode("utf-16"))
+    good.write_text("{{x}}", encoding="utf-8")
+    assert main([str(bad), str(good)]) == 2
