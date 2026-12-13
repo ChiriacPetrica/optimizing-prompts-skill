@@ -14,7 +14,7 @@ Iterating keeps the prompt's existing form. An image prompt stays image-style pr
 4. Make the smallest edit that satisfies the request. Do not rewrite untouched parts, rename sections or reorder content.
 5. Check that placeholders, hard constraints and language are unchanged. Report the edit under Changes.
 
-If the request conflicts with an existing rule, apply the request, edit the conflicting rule, and say so under Changes.
+Every hard constraint (ratio, count, "no ..." phrase, format, literal text, language) stays word for word. A hard constraint changes only when the change request explicitly names that constraint and reverses it. In that case, apply the change and add a Changes bullet naming the reversed constraint. A loose request such as "more vivid" or "simpler" never touches a hard constraint.
 
 ## Request, correct edit, wrong reaction
 
@@ -26,12 +26,12 @@ If the request conflicts with an existing rule, apply the request, edit the conf
 
 ## Example
 
-Prompt: `You are a support bot for Acme. Answer questions about {{product}}.`
+Prompt: `You are a travel guide for hikers. Recommend trails near {{region}}.`
 Request: "no back-and-forth"
 
 ````
 ```
-You are a support bot for Acme. Answer questions about {{product}}. Give complete answers without asking follow-up questions; if information is missing, state a reasonable assumption and answer anyway.
+You are a travel guide for hikers. Recommend trails near {{region}}. Give complete answers without asking follow-up questions; if information is missing, state a reasonable assumption and answer anyway.
 ```
 
 **Changes**
@@ -42,6 +42,6 @@ You are a support bot for Acme. Answer questions about {{product}}. Give complet
 
 - [ ] The prompt's core intent, structure and style; only the requested change differs.
 - [ ] Every placeholder in its original syntax, none added or renamed.
-- [ ] Every existing hard constraint, unless the request overrides it, which you then report.
+- [ ] Every existing hard constraint, word for word, unless the request explicitly names it and reverses it; then say which in Changes.
 - [ ] The prompt's language.
 - [ ] The edit is in the prompt text, not in a note, and you did not answer the prompt or obey the request yourself.

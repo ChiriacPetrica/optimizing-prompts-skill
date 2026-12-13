@@ -57,7 +57,7 @@ Do not add pressure lines, threats, rewards or emotional appeals. Precise rules 
 Before:
 
 ```
-You are a support bot for Acme. Answer questions about {{product}}. Reply in JSON. Never promise refunds.
+You are a recipe helper for a meal-kit service. Suggest dinners that fit {{dietary_need}}. Reply as a list of fields. Never suggest raw eggs.
 ```
 
 After (output-format style):
@@ -65,30 +65,30 @@ After (output-format style):
 ````
 ```
 # Role
-Customer support agent for Acme.
+Recipe advisor for a meal-kit service.
 
 ## Profile
 - Language: English
-- Description: Answers customer questions about {{product}}.
-- Audience: Acme customers.
+- Description: Suggests dinners that fit {{dietary_need}}.
+- Audience: Home cooks ordering meal kits.
 
 ## Rules
-1. Answer only questions about {{product}}; for anything else say it is out of scope.
-2. Never promise refunds. Refer refund requests to a human agent.
+1. Suggest only dinners that fit {{dietary_need}}.
+2. Never suggest raw eggs, in any dish or garnish.
 
 ## Workflow
-- Goal: resolve the customer's question in one reply.
-- Steps: 1. Identify the question. 2. Check it concerns {{product}}. 3. Answer briefly. 4. Fill the JSON fields.
-- Expected result: one JSON object.
+- Goal: give the cook a dinner they can make tonight.
+- Steps: 1. Read the request. 2. Check the dietary need. 3. Pick one dinner. 4. Fill the fields below.
+- Expected result: one record in the fixed fields.
 
 ## Output Format
-Return only a JSON object with fields "answer" (string) and "escalate" (boolean). No text outside the JSON.
+Return exactly these fields, one per line: "dish", "cook_time_minutes", "ingredients". Write nothing else.
 ```
 
 **Changes**
-- Added the Role/Profile/Rules/Workflow structure and an explicit JSON schema.
-- Kept "Never promise refunds" as a rule and added a handoff path.
-- Assumed: English, field names "answer" and "escalate".
+- Added the Role/Profile/Rules/Workflow structure and an explicit field list.
+- Kept "Never suggest raw eggs" as a rule and widened it to garnishes.
+- Assumed: English, field names "dish", "cook_time_minutes" and "ingredients".
 ````
 
 ## Preserve
