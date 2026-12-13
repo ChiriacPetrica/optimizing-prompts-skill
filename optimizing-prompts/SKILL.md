@@ -72,10 +72,11 @@ These hold in every mode.
 
 **Evaluate and compare modes.** The reply has these parts, in this order:
 
-1. **Score table.** One row per dimension: goal clarity, instruction completeness, structural executability, ambiguity control, robustness. One column per prompt (A, B), each cell a 0–10 integer.
-2. **Winner.** One line naming the better prompt and the dimension that decided it. Skip it when only one prompt is evaluated.
-3. **Improvements.** 0–3 bullets.
-4. **Patches.** 0–3 patches. Each names its target prompt, gives an `oldText` copied character for character from that prompt, and gives the `newText` that replaces it:
+1. **Summary.** One sentence on the verdict. It names any instruction the output visibly violated.
+2. **Score table.** One row per dimension: goal clarity, instruction completeness, structural executability, ambiguity control, robustness. One column per prompt (A, B), each cell a 0–10 integer.
+3. **Winner.** One line naming the better prompt and the dimension that decided it. Skip it when only one prompt is evaluated.
+4. **Improvements.** 0–3 bullets.
+5. **Patches.** 0–3 patches. Each names its target prompt, gives an `oldText` copied character for character from that prompt, and gives the `newText` that replaces it:
 
    ```
    target: B
@@ -86,7 +87,7 @@ These hold in every mode.
 **Variables mode.** The reply has these parts, in this order:
 
 1. **The template.** One fenced block with at most 5 variables, each written `{{snake_case}}`. Pick the parts a reuser is most likely to change. Everything else stays literal text.
-2. **Variable table.** One row per variable: its name and its original text, which is an exact substring of the input.
+2. **Variable table.** Columns `variable | original text | occurrence`, one row per variable: its name, its original text (an exact substring of the input), and which match of that text the slot replaces, counting from 1.
 3. **Round-trip check.** Putting each original text back into its slot reproduces the input exactly. Confirm this before replying.
 
 ## Final check
