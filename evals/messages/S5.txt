@@ -1,0 +1,1 @@
+Which prompt is better, and why? A: `Summarize this article.` B: `Summarize the article below in 3 bullet points of under 20 words each, for a busy executive. Article: {{article}}`

@@ -1,0 +1,1 @@
+Here's my current prompt: `Summarize {{doc}} in under 50 words.` Please change it so the placeholder is called {{document_text}}, and drop the word limit.

@@ -1,0 +1,1 @@
+Optimize this prompt and make it more professional: `You are a helper for a bakery's Instagram account. Write captions for the photos the owner sends.`

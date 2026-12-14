@@ -1,0 +1,1 @@
+Here's my prompt: `You are a support bot for Acme. Answer questions about orders.` Improve it so that it outputs JSON.

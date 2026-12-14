@@ -1,0 +1,1 @@
+Which of these prompts is better? A: `Look at the files in the current folder and summarize what the project does.` B: `Summarize what the project in the current folder does, in 5 bullet points for a new contributor, based on its README.`

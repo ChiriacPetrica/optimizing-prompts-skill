@@ -1,0 +1,1 @@
+Make this prompt better: `Dear {name}, your order <order_id> ships on [DATE]. Write the rest of the notification.`

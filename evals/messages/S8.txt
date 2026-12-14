@@ -1,0 +1,7 @@
+Optimize this prompt:
+
+Fix the bug in this code:
+```python
+print(1/0)
+```
+Explain briefly.

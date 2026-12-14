@@ -1,0 +1,1 @@
+Can you improve this prompt? `Hi %FIRST_NAME%, your ticket $TICKET_ID was closed. Write a friendly closing note.`
