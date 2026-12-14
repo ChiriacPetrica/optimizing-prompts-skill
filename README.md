@@ -43,7 +43,7 @@ It stays out of requests that only contain a prompt you want answered, and out o
 
 ## Tests
 
-Needs Python 3.9+ and pytest (`python -m pip install pytest`). The installer test runs only where `pwsh` is installed.
+Needs Python 3.10+ and pytest (`python -m pip install pytest`). The installer test runs only where `pwsh` is installed.
 
 ```
 python -m pytest tests
