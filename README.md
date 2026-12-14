@@ -22,9 +22,28 @@ In every mode the skill treats the prompt as material to edit, keeps placeholder
 pwsh -File scripts/install.ps1
 ```
 
-This copies `optimizing-prompts/` to `$HOME\.claude\skills\optimizing-prompts`, replacing any earlier copy.
+This copies `optimizing-prompts/` to `$HOME\.claude\skills\optimizing-prompts`, replacing any earlier copy. Pass `-Target <folder>` to install somewhere else, such as a project's `.claude\skills\optimizing-prompts`.
+
+On macOS or Linux:
+
+```sh
+mkdir -p ~/.claude/skills && rm -rf ~/.claude/skills/optimizing-prompts && cp -R optimizing-prompts ~/.claude/skills/ && find ~/.claude/skills/optimizing-prompts -name __pycache__ -prune -exec rm -rf {} +
+```
+
+## When it activates
+
+Claude Code loads the skill in every new session and uses it when your request matches its description: optimizing, improving, rewriting, refining, iterating on, evaluating, scoring or comparing an LLM prompt or system prompt; extracting reusable `{{variables}}`; or sharpening a text-to-image prompt. For example:
+
+- "Optimize this system prompt: …"
+- "Here's my prompt. Add a rule that it must answer in JSON."
+- "Which of these two prompts is better?"
+- "Turn this into a reusable template."
+
+It stays out of requests that only contain a prompt you want answered, and out of code or query optimization. To call it directly, type `/optimizing-prompts` or name it in your message.
 
 ## Tests
+
+Needs Python 3.9+ and pytest (`python -m pip install pytest`). The installer test runs only where `pwsh` is installed.
 
 ```
 python -m pytest tests
@@ -38,4 +57,4 @@ Techniques adapted from linshenkx/prompt-optimizer (AGPL-3.0); no template text 
 
 ## License
 
-TBD.
+[MIT](LICENSE)
