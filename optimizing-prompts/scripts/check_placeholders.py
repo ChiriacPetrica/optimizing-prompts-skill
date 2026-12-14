@@ -42,7 +42,16 @@ def _read(path: str) -> str:
         return handle.read()
 
 
+def _use_utf8_output() -> None:
+    # Pipes on Windows default to a legacy code page (cp1252) that cannot print
+    # most non-Latin placeholder names; UTF-8 is what agent shells read.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _use_utf8_output()
     args = sys.argv[1:] if argv is None else argv
     if len(args) != 2:
         print("usage: check_placeholders.py ORIGINAL OPTIMIZED", file=sys.stderr)

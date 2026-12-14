@@ -1,8 +1,13 @@
+[CmdletBinding()]
+param(
+    [string]$Target = (Join-Path $HOME ".claude\skills\optimizing-prompts")
+)
 $ErrorActionPreference = 'Stop'
-$target = Join-Path $HOME ".claude\skills\optimizing-prompts"
-if (Test-Path $target) {
-    Remove-Item -Recurse -Force $target
+if (Test-Path $Target) {
+    Remove-Item -Recurse -Force $Target
 }
-New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
-Copy-Item -Recurse (Join-Path $PSScriptRoot "..\optimizing-prompts") $target
-Write-Output $target
+New-Item -ItemType Directory -Force (Split-Path $Target) | Out-Null
+Copy-Item -Recurse (Join-Path $PSScriptRoot "..\optimizing-prompts") $Target
+# Running the tests leaves bytecode in the source folder; it does not belong in the skill.
+Get-ChildItem $Target -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
+Write-Output $Target

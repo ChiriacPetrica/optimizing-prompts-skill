@@ -1,0 +1,12 @@
+Here is my prompt and the output it gave. How well did it do?
+
+Prompt: `List 3 benefits of cycling to work, one line each, no emojis.`
+
+Output:
+```
+Great question! Here are some benefits:
+1. Saves money on fuel and parking 🚲
+2. Builds fitness without a gym
+3. Cuts your commute stress
+4. Lowers your carbon footprint
+```

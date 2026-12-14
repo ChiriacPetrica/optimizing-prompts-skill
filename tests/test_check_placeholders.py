@@ -1,7 +1,11 @@
+import os
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
 
+# Keep pytest from writing __pycache__ into the skill folder, which the installer copies.
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).parents[1] / "optimizing-prompts" / "scripts"))
 from check_placeholders import extract_placeholders, compare_placeholders, main
 
@@ -39,6 +43,16 @@ def test_main_reads_utf8(tmp_path):
     o, p = tmp_path / "o.txt", tmp_path / "p.txt"
     o.write_text("你好 {{名字}}", encoding="utf-8"); p.write_text("请问候 {{名字}}。", encoding="utf-8")
     assert main([str(o), str(p)]) == 0
+
+def test_cli_prints_non_ascii_names_on_a_legacy_console(tmp_path):
+    # A Windows pipe defaults to cp1252, which cannot encode most non-Latin names.
+    o, p = tmp_path / "o.txt", tmp_path / "p.txt"
+    o.write_text("你好 {{名字}} {{größe}}", encoding="utf-8"); p.write_text("你好", encoding="utf-8")
+    script = Path(__file__).parents[1] / "optimizing-prompts" / "scripts" / "check_placeholders.py"
+    env = {**os.environ, "PYTHONIOENCODING": "cp1252"}
+    result = subprocess.run([sys.executable, str(script), str(o), str(p)], capture_output=True, env=env)
+    assert result.returncode == 1, result.stderr.decode("utf-8", "replace")
+    assert result.stdout.decode("utf-8").splitlines() == ["MISSING: größe", "MISSING: 名字"]
 
 def test_main_non_utf8_file_exits_2(tmp_path):
     bad, good = tmp_path / "bad.txt", tmp_path / "good.txt"

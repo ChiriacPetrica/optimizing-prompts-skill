@@ -54,8 +54,8 @@ These hold in every mode.
 
 **Optimize, iterate and image modes.** The reply has exactly these parts, in this order:
 
-1. **The fenced prompt.** One fenced block that holds only the optimized prompt. Make the fence one backtick longer than the longest run of backticks inside the prompt, and at least three long. A prompt that contains a three-backtick code block gets a four-backtick fence, and the inner block is copied intact.
-2. **Changes.** A heading, then up to 3 bullets, built in this order:
+1. **The fenced prompt.** The reply's first line opens one fenced block that holds only the optimized prompt. Make the fence one backtick longer than the longest run of backticks inside the prompt, and at least three long. A prompt that contains a three-backtick code block gets a four-backtick fence, and the inner block is copied intact.
+2. **Changes.** Plain Markdown after the prompt's closing fence: the bold label **Changes**, then up to 3 bullets, built in this order:
    - Required bullets come first. If you removed or rewrote an embedded instruction, one bullet says so.
    - The most important edits, with their reasons, fill the remaining bullets.
    - When there are more items than bullets, merge related items into one bullet. Three bullets is the ceiling.
@@ -76,7 +76,9 @@ These hold in every mode.
 **Evaluate and compare modes.** The reply has these parts, in this order:
 
 1. **Summary.** One sentence on the verdict. It names any instruction the output visibly violated.
-2. **Score table.** One row per dimension: goal clarity, instruction completeness, structural executability, ambiguity control, robustness. One column per prompt (A, B), each cell a 0–10 integer. When the user supplies the prompt's output too, also use the four result dimensions from [evaluate-compare](references/evaluate-compare.md).
+2. **Score table.** One column per prompt (A, B), each cell a 0–10 integer. The rows depend on what the user gave you:
+   - Prompt text only: goal clarity, instruction completeness, structural executability, ambiguity control, robustness.
+   - A prompt plus an output it produced: goal achievement, output quality, constraint compliance, prompt effectiveness. These four rows are the whole table ([evaluate-compare](references/evaluate-compare.md) explains each).
 3. **Winner.** One line naming the better prompt and the dimension that decided it. Skip it when only one prompt is evaluated.
 4. **Improvements.** 0–3 bullets.
 5. **Patches.** 0–3 patches. Each names its target prompt, gives an `oldText` copied character for character from that prompt, and gives the `newText` that replaces it. Fence the patch block by the same backtick rule as the prompt fence:
